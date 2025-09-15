@@ -140,45 +140,45 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 py-4 md:py-8">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mr-4">
-                <span className="text-blue-600 font-bold text-2xl">
+        <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 mb-6 md:mb-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center w-full sm:w-auto">
+              <div className="bg-blue-100 rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center mr-3 md:mr-4 flex-shrink-0">
+                <span className="text-blue-600 font-bold text-lg md:text-2xl">
                   {formData.name.charAt(0).toUpperCase()}
                 </span>
               </div>
-              <div>
-                <h1 className="text-3xl font-bold text-blue-700">Welcome, {formData.name}!</h1>
-                <p className="text-gray-600">{formData.course} • {formData.institution}</p>
+              <div className="min-w-0 flex-1">
+                <h1 className="text-xl md:text-3xl font-bold text-blue-700 truncate">Welcome, {formData.name}!</h1>
+                <p className="text-gray-600 text-sm md:text-base truncate">{formData.course} • {formData.institution}</p>
               </div>
             </div>
-            <div className="text-right">
-              <p className="text-sm text-gray-500">Last login</p>
-              <p className="text-blue-600 font-medium">{new Date().toLocaleDateString()}</p>
+            <div className="text-left sm:text-right w-full sm:w-auto">
+              <p className="text-xs md:text-sm text-gray-500">Last login</p>
+              <p className="text-blue-600 font-medium text-sm md:text-base">{new Date().toLocaleDateString()}</p>
             </div>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="bg-white rounded-xl shadow-lg mb-8">
-          <div className="flex border-b">
+        <div className="bg-white rounded-xl shadow-lg mb-6 md:mb-8">
+          <div className="flex flex-wrap border-b overflow-x-auto">
             <button
               onClick={() => setActiveTab('profile')}
-              className={`px-6 py-4 font-medium ${
+              className={`px-3 md:px-6 py-3 md:py-4 font-medium text-sm md:text-base whitespace-nowrap ${
                 activeTab === 'profile'
                   ? 'text-blue-600 border-b-2 border-blue-600'
                   : 'text-gray-600 hover:text-blue-600'
               }`}
             >
-              Profile Information
+              Profile Info
             </button>
             <button
               onClick={() => setActiveTab('documents')}
-              className={`px-6 py-4 font-medium ${
+              className={`px-3 md:px-6 py-3 md:py-4 font-medium text-sm md:text-base whitespace-nowrap ${
                 activeTab === 'documents'
                   ? 'text-blue-600 border-b-2 border-blue-600'
                   : 'text-gray-600 hover:text-blue-600'
@@ -188,17 +188,17 @@ const Dashboard = () => {
             </button>
             <button
               onClick={() => setActiveTab('scholarships')}
-              className={`px-6 py-4 font-medium ${
+              className={`px-3 md:px-6 py-3 md:py-4 font-medium text-sm md:text-base whitespace-nowrap ${
                 activeTab === 'scholarships'
                   ? 'text-blue-600 border-b-2 border-blue-600'
                   : 'text-gray-600 hover:text-blue-600'
               }`}
             >
-              Applied Scholarships
+              Scholarships
             </button>
             <button
               onClick={() => setActiveTab('analytics')}
-              className={`px-6 py-4 font-medium ${
+              className={`px-3 md:px-6 py-3 md:py-4 font-medium text-sm md:text-base whitespace-nowrap ${
                 activeTab === 'analytics'
                   ? 'text-blue-600 border-b-2 border-blue-600'
                   : 'text-gray-600 hover:text-blue-600'
@@ -210,27 +210,27 @@ const Dashboard = () => {
 
           {/* Profile Tab */}
           {activeTab === 'profile' && (
-            <div className="p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold text-blue-700">Profile Information</h2>
+            <div className="p-4 md:p-6">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 md:mb-6 gap-4">
+                <h2 className="text-xl md:text-2xl font-bold text-blue-700">Profile Information</h2>
                 {!isEditing ? (
                   <button
                     onClick={() => setIsEditing(true)}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200"
+                    className="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 text-sm md:text-base"
                   >
                     Edit Profile
                   </button>
                 ) : (
-                  <div className="space-x-3">
+                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
                     <button
                       onClick={handleSave}
-                      className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors duration-200"
+                      className="w-full sm:w-auto bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors duration-200 text-sm md:text-base"
                     >
                       Save Changes
                     </button>
                     <button
                       onClick={handleCancel}
-                      className="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-200"
+                      className="w-full sm:w-auto bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-200 text-sm md:text-base"
                     >
                       Cancel
                     </button>
@@ -238,7 +238,7 @@ const Dashboard = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
                 {/* Personal Information */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-semibold text-gray-700 border-b pb-2">Personal Information</h3>
@@ -427,21 +427,21 @@ const Dashboard = () => {
 
           {/* Documents Tab */}
           {activeTab === 'documents' && (
-            <div className="p-6">
-              <h2 className="text-2xl font-bold text-blue-700 mb-6">Document Management</h2>
-              <p className="text-gray-600 mb-8">Upload and manage your important documents for scholarship applications.</p>
+            <div className="p-4 md:p-6">
+              <h2 className="text-xl md:text-2xl font-bold text-blue-700 mb-4 md:mb-6">Document Management</h2>
+              <p className="text-gray-600 mb-6 md:mb-8 text-sm md:text-base">Upload and manage your important documents for scholarship applications.</p>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                 {/* Marksheet Upload */}
-                <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <div className="bg-gray-50 rounded-lg p-4 md:p-6 border border-gray-200">
                   <div className="text-center">
-                    <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                      <svg className="w-8 h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div className="bg-blue-100 rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center mx-auto mb-3 md:mb-4">
+                      <svg className="w-6 h-6 md:w-8 md:h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                     </div>
-                    <h3 className="text-lg font-semibold text-gray-800 mb-2">Marksheet</h3>
-                    <p className="text-sm text-gray-600 mb-4">Upload your latest academic marksheet</p>
+                    <h3 className="text-base md:text-lg font-semibold text-gray-800 mb-2">Marksheet</h3>
+                    <p className="text-xs md:text-sm text-gray-600 mb-3 md:mb-4">Upload your latest academic marksheet</p>
                     
                     {documents.marksheet ? (
                       <div className="space-y-3">
@@ -617,19 +617,19 @@ const Dashboard = () => {
 
           {/* Scholarships Tab */}
           {activeTab === 'scholarships' && (
-            <div className="p-6">
-              <h2 className="text-2xl font-bold text-blue-700 mb-6">Applied Scholarships</h2>
-              <div className="space-y-4">
+            <div className="p-4 md:p-6">
+              <h2 className="text-xl md:text-2xl font-bold text-blue-700 mb-4 md:mb-6">Applied Scholarships</h2>
+              <div className="space-y-3 md:space-y-4">
                 {appliedScholarships.map((scholarship, index) => (
-                  <div key={index} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
-                    <div className="flex justify-between items-start">
-                      <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-blue-600 mb-2">{scholarship.name}</h3>
-                        <p className="text-gray-600 text-sm">Applied on: {new Date(scholarship.appliedDate).toLocaleDateString()}</p>
-                        <p className="text-green-600 font-semibold text-lg mt-2">{scholarship.amount}</p>
+                  <div key={index} className="bg-gray-50 rounded-lg p-3 md:p-4 border border-gray-200">
+                    <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-base md:text-lg font-semibold text-blue-600 mb-1 md:mb-2 truncate">{scholarship.name}</h3>
+                        <p className="text-gray-600 text-xs md:text-sm">Applied on: {new Date(scholarship.appliedDate).toLocaleDateString()}</p>
+                        <p className="text-green-600 font-semibold text-base md:text-lg mt-1 md:mt-2">{scholarship.amount}</p>
                       </div>
-                      <div className="text-right">
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(scholarship.status)}`}>
+                      <div className="flex-shrink-0">
+                        <span className={`px-2 md:px-3 py-1 rounded-full text-xs md:text-sm font-medium ${getStatusColor(scholarship.status)}`}>
                           {scholarship.status}
                         </span>
                       </div>
@@ -642,29 +642,29 @@ const Dashboard = () => {
 
           {/* Analytics Tab */}
           {activeTab === 'analytics' && (
-            <div className="p-6">
-              <h2 className="text-2xl font-bold text-blue-700 mb-6">Your Analytics</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-blue-50 rounded-lg p-6 text-center">
-                  <div className="text-3xl font-bold text-blue-600 mb-2">3</div>
-                  <div className="text-gray-600">Total Applications</div>
+            <div className="p-4 md:p-6">
+              <h2 className="text-xl md:text-2xl font-bold text-blue-700 mb-4 md:mb-6">Your Analytics</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <div className="bg-blue-50 rounded-lg p-4 md:p-6 text-center">
+                  <div className="text-2xl md:text-3xl font-bold text-blue-600 mb-1 md:mb-2">3</div>
+                  <div className="text-gray-600 text-sm md:text-base">Total Applications</div>
                 </div>
-                <div className="bg-green-50 rounded-lg p-6 text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-2">1</div>
-                  <div className="text-gray-600">Approved</div>
+                <div className="bg-green-50 rounded-lg p-4 md:p-6 text-center">
+                  <div className="text-2xl md:text-3xl font-bold text-green-600 mb-1 md:mb-2">1</div>
+                  <div className="text-gray-600 text-sm md:text-base">Approved</div>
                 </div>
-                <div className="bg-yellow-50 rounded-lg p-6 text-center">
-                  <div className="text-3xl font-bold text-yellow-600 mb-2">2</div>
-                  <div className="text-gray-600">Pending/Under Review</div>
+                <div className="bg-yellow-50 rounded-lg p-4 md:p-6 text-center">
+                  <div className="text-2xl md:text-3xl font-bold text-yellow-600 mb-1 md:mb-2">2</div>
+                  <div className="text-gray-600 text-sm md:text-base">Pending/Under Review</div>
                 </div>
               </div>
               
-              <div className="mt-8 bg-gray-50 rounded-lg p-6">
-                <h3 className="text-lg font-semibold text-gray-700 mb-4">Success Rate</h3>
-                <div className="w-full bg-gray-200 rounded-full h-4">
-                  <div className="bg-green-600 h-4 rounded-full" style={{width: '33.33%'}}></div>
+              <div className="mt-6 md:mt-8 bg-gray-50 rounded-lg p-4 md:p-6">
+                <h3 className="text-base md:text-lg font-semibold text-gray-700 mb-3 md:mb-4">Success Rate</h3>
+                <div className="w-full bg-gray-200 rounded-full h-3 md:h-4">
+                  <div className="bg-green-600 h-3 md:h-4 rounded-full" style={{width: '33.33%'}}></div>
                 </div>
-                <p className="text-sm text-gray-600 mt-2">33.33% success rate (1 out of 3 applications approved)</p>
+                <p className="text-xs md:text-sm text-gray-600 mt-2">33.33% success rate (1 out of 3 applications approved)</p>
               </div>
             </div>
           )}
