@@ -1,0 +1,20 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Graduation Cap -->
+  <path d="M64 20L20 40L64 60L108 40L64 20Z" fill="#3B82F6" stroke="#1E40AF" strokeWidth="2"/>
+  <path d="M20 40V70C20 80 35 90 64 90C93 90 108 80 108 70V40" fill="none" stroke="#1E40AF" strokeWidth="2"/>
+  <path d="M108 40V50" stroke="#1E40AF" strokeWidth="3" strokeLinecap="round"/>
+  
+  <!-- Book/Knowledge symbol -->
+  <rect x="50" y="70" width="28" height="20" rx="2" fill="#8B5CF6" stroke="#7C3AED" strokeWidth="1"/>
+  <line x1="54" y1="75" x2="74" y2="75" stroke="white" strokeWidth="1"/>
+  <line x1="54" y1="80" x2="70" y2="80" stroke="white" strokeWidth="1"/>
+  <line x1="54" y1="85" x2="72" y2="85" stroke="white" strokeWidth="1"/>
+  
+  <!-- Connection/Network lines -->
+  <circle cx="30" cy="95" r="6" fill="#10B981" stroke="#059669" strokeWidth="1"/>
+  <circle cx="98" cy="95" r="6" fill="#10B981" stroke="#059669" strokeWidth="1"/>
+  <circle cx="64" cy="105" r="6" fill="#10B981" stroke="#059669" strokeWidth="1"/>
+  
+  <line x1="36" y1="95" x2="58" y2="105" stroke="#6B7280" strokeWidth="1" strokeDasharray="3,3"/>
+  <line x1="92" y1="95" x2="70" y2="105" stroke="#6B7280" strokeWidth="1" strokeDasharray="3,3"/>
+</svg>
