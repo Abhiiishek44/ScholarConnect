@@ -7,6 +7,7 @@ import {
   About, 
   Contact, 
   SignIn, 
+  SignUp,
   Dashboard, 
   NotificationsPage 
 } from './pages';
@@ -39,6 +40,7 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/signin" element={<SignIn />} />
+              <Route path="/signup" element={<SignUp />} />
             </Routes>
           </main>
           <footer className="bg-white py-6 md:py-8 shadow-inner mt-8 md:mt-10">
