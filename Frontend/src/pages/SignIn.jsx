@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const SignIn = () => {
@@ -146,9 +146,9 @@ const SignIn = () => {
         <div className="mt-4 text-center">
           <p className="text-gray-600 text-sm">
             Don't have an account?{' '}
-            <a href="/signup" className="text-blue-600 hover:underline font-medium">
+            <Link to="/signup" className="text-blue-600 hover:underline font-medium">
               Sign Up
-            </a>
+            </Link>
           </p>
         </div>
       </div>

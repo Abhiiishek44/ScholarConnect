@@ -56,9 +56,14 @@ const Header = () => {
                   </button>
                 </>
               ) : (
-                <Link to="/signin" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200">
-                  Sign In
-                </Link>
+                <div className="flex items-center space-x-3">
+                  <Link to="/signin" className="text-blue-600 hover:text-blue-700 font-medium transition-colors duration-200">
+                    Sign In
+                  </Link>
+                  <Link to="/signup" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                    Sign Up
+                  </Link>
+                </div>
               )}
             </div>
           </nav>
@@ -154,13 +159,22 @@ const Header = () => {
                   </button>
                 </div>
               ) : (
-                <Link 
-                  to="/signin" 
-                  className="block w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 text-center"
-                  onClick={closeMobileMenu}
-                >
-                  Sign In
-                </Link>
+                <div className="space-y-3">
+                  <Link 
+                    to="/signin" 
+                    className="block w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors duration-200 text-center"
+                    onClick={closeMobileMenu}
+                  >
+                    Sign In
+                  </Link>
+                  <Link 
+                    to="/signup" 
+                    className="block w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 text-center"
+                    onClick={closeMobileMenu}
+                  >
+                    Sign Up
+                  </Link>
+                </div>
               )}
             </div>
           </div>
